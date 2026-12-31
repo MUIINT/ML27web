@@ -1,0 +1,49 @@
+---
+title: "Sessions"
+---
+
+Notes for each session are published here as the course advances. The notebooks are in the [course repository]({{< var repo-url >}}).
+
+## Introduction
+
+| Topic | Date | Notes |
+|:------------------------------|:------------|:------------|
+| 1.1 Introduction | [To be confirmed]{.tbc} | Not published yet |
+
+## Classification
+
+| Topic | Date | Notes |
+|:------------------------------|:------------|:------------|
+| 2.1 Exploratory data analysis and preprocessing | [To be confirmed]{.tbc} | Not published yet |
+| 2.2 Logistic regression | [To be confirmed]{.tbc} | Not published yet |
+| 2.3 KNN and validation | [To be confirmed]{.tbc} | Not published yet |
+| 2.4 Decision trees | [To be confirmed]{.tbc} | Not published yet |
+| 2.5 Ensemble methods and boosting | [To be confirmed]{.tbc} | Not published yet |
+| 2.6 Support vector machines | [To be confirmed]{.tbc} | Not published yet |
+
+## Regression
+
+| Topic | Date | Notes |
+|:------------------------------|:------------|:------------|
+| 3.1 Linear regression | [To be confirmed]{.tbc} | Not published yet |
+| 3.2 Feature selection and regularization | [To be confirmed]{.tbc} | Not published yet |
+| 3.3 Beyond linear models | [To be confirmed]{.tbc} | Not published yet |
+| 3.4 Introduction to neural networks | [To be confirmed]{.tbc} | Not published yet |
+
+## Forecasting
+
+| Topic | Date | Notes |
+|:------------------------------|:------------|:------------|
+| 4.1 Introduction to forecasting | [To be confirmed]{.tbc} | Not published yet |
+| 4.2 Stationarity | [To be confirmed]{.tbc} | Not published yet |
+| 4.3 Baseline models | [To be confirmed]{.tbc} | Not published yet |
+| 4.4 ARIMA | [To be confirmed]{.tbc} | Not published yet |
+| 4.5 SARIMAX, AutoARIMA and machine learning models | [To be confirmed]{.tbc} | Not published yet |
+
+## Unsupervised learning
+
+| Topic | Date | Notes |
+|:------------------------------|:------------|:------------|
+| 5.1 PCA | [To be confirmed]{.tbc} | Not published yet |
+| 5.2 Clustering | [To be confirmed]{.tbc} | Not published yet |
+| 5.3 Density estimation | [To be confirmed]{.tbc} | Not published yet |

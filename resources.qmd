@@ -1,0 +1,60 @@
+---
+title: "Resources"
+bibliography: ml27.bib
+csl: apa-6th-edition.csl
+link-citations: true
+---
+
+The bibliography for this course is a [BibTeX](https://www.bibtex.org) file that you can [download here](ml27.bib).
+
+## Books
+
+### General Machine Learning
+
++ [@Geron2022] *Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow (3rd Edition)*. A very practical book with code examples in Python, with an approach close to the spirit of this course. The only caveat is that it uses TensorFlow/Keras for Deep Learning. And we strongly recommend PyTorch, so you need to learn PyTorch elsewhere (see below).
+
++ [@Raschka2022] *Machine Learning with PyTorch and Scikit-Learn: Develop machine learning and deep learning models with Python.* Sebastian Raschka has been writing very good books on Machine Learning for years. This is the latest iteration of his very popular "Machine Learning with Scikit-Learn" book series, and it uses PyTorch for Deep Learning, so it is a great complement to Geron's book.
+
++ [@serrano2021grokking] *Grokking Machine Learning*. Luis Serrano is one of the best Machine Learning educators out there, and his YouTube channel is a proof of that. We really like his conceptual approach to the subject, and this book follows closely that style.
+
++ [@ESLI2009] *The Elements of Statistical Learning. Data Mining, Inference and Prediction. 2nd Ed.* This is *THE BOOK* in capital letters for Machine Learning. A classic reference in the field, more theoretical and mathematically oriented than the previous ones, this is the text where many people learnt Machine Learning from when the field was much younger than today. The value of the book has not diminished with time. And to make things even better, it is kindly made available for free by the authors at [https://hastie.su.domains/ElemStatLearn](https://hastie.su.domains/ElemStatLearn).
+
++ [@ISLP2023] *Statistical learning. An Introduction to Statistical Learning: with Applications in Python*. A practical closer-to-the-ground version of the previous book, focusing on the implementation of the methods rather than on the theory behind them. The first edition used R for the code examples but now we have a Python edition. Also made available for free by the authors at [https://www.statlearning.com](https://www.statlearning.com)
+
++ [@PDSH] *Python Data Science Handbook.* This is also freely available online at [https://jakevdp.github.io/PythonDataScienceHandbook](https://jakevdp.github.io/PythonDataScienceHandbook). We are recommending it not so much as a Machine Learning book, but as a reference for the Python data science stack (NumPy, Pandas, Matplotlib, Scikit-Learn, etc.).
+
++ [@pml1] *Probabilistic Machine Learning* (2022). Two volume set by K. Murphy. Visit [https://probml.github.io/pml-book/](https://probml.github.io/pml-book/). An encyclopedic, two volumes book that you can also [download for free here](https://github.com/probml/pml-book)! A great reference for the more mathematically inclined, and also a good way to help you move from classical Machine Learning to Probabilistic Machine Learning and Bayesian methods. *Note:* Use books 1 and 2, book 0 is an older version.
+
++ [@kuhn2013] *Applied Predictive Modeling.* Another classic reference in the field.
+
+### Forecasting
+
++ [@hyndman2025fpppy] *Forecasting: Principles and Practice, the Pythonic Way*. Hyndman's books on forecasting are the main modern reference for the subject. Originally written in R, this is the new 2025 edition using Python (in particular, the Nixtlaverse set of libraries). This text is probably set to define the pythonic approach to forecasting in the next years. And it is freely available at [https://otexts.com/fpppy/](https://otexts.com/fpppy/).
+
++ [@peixeiro2022time] *Time Series Forecasting in Python*. This book by Marco Peixeiro is a practical hands-on introduction to time series forecasting using Python. It used to be the basic reference for those moving from R to Python for time series forecasting, but now with Hyndman's new book it is probably in need of a second edition. Still, it is a good book to learn about forecasting in Python outside the Nixtlaverse. And I would like to add that Peixeiro's blog [*Data Science with Marco*](https://www.datasciencewithmarco.com/blog) is a great resource to learn about recent developments in time series forecasting with Python.
+
+### A first glimpse of Deep Learning 
+
++ [@glassnerVisual2021] *Deep Learning: A Visual Approach*. This is one of my favorite books to get a first understanding of many Machine Learning and Deep Learning concepts. You will not find an equation or a line of code in the entire book, but its conceptual approach and visual explanations are outstanding.
+
++ [Dive into deep learning](https://d2l.ai/index.html)
+
+### Ensemble Methods & Boosting
+
++ [Ensemble Methods for Machine Learning](https://www.manning.com/books/ensemble-methods-for-machine-learning) by G.Kunapuli. 
+
+### Hyperparameter Optimization
+
++ [*Hyperparameter Tuning with Python* by Louis Owen](https://www.packtpub.com/en-es/product/hyperparameter-tuning-with-python-9781803241944)
+
+## Online Resources (Web Pages, Blogs, Videos, Data Repositories)
+
++ [University of California at Irvine](http://archive.ics.uci.edu/ml/)
++ [Kaggle](https://www.kaggle.com/)
++ [Serrano Academy](https://www.youtube.com/@SerranoAcademy)
++ [3 blue 1 brown - Neural Networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-fjW8Yc6l6g8b6h0s)
+
+## References
+
+::: {#refs}
+:::

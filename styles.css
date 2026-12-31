@@ -1,0 +1,5 @@
+.tbc { background:#fff3cd; color:#664d03; padding:0 .35em; border-radius:3px; }
+.hero { display:flex; flex-wrap:wrap; gap:1.5rem; align-items:center; margin-bottom:1.5rem; }
+.hero img { max-height:260px; width:auto; max-width:100%; }
+.hero p { margin:0; }
+main a { overflow-wrap:anywhere; }
