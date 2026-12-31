@@ -1,0 +1,29 @@
+project:
+  type: website
+  output-dir: docs
+  render: ["*.qmd"]
+  resources: [".nojekyll", "ml27.bib"]
+
+website:
+  title: "Machine Learning 2027"
+  description: "Course website, ICAI, Universidad Pontificia Comillas"
+  site-url: https://muiint.github.io/ML27web
+  search: true
+  navbar:
+    left:
+      - {href: index.qmd, text: Home}
+      - {href: sessions.qmd, text: Sessions}
+      - {href: setup.qmd, text: Setup guide}
+      - {href: resources.qmd, text: Resources}
+    right:
+      - {icon: github, href: "https://github.com/MUIINT/ML27", aria-label: "Course repository"}
+  page-footer: "ICAI, Universidad Pontificia Comillas"
+
+lang: en
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    html-math-method: katex

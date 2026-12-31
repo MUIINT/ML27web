@@ -1,0 +1,296 @@
+[
+  {
+    "objectID": "setup.html",
+    "href": "setup.html",
+    "title": "Student setup guide",
+    "section": "",
+    "text": "Introduction\n\n\n\nIn this course you will run Python code using a Jupyter notebook server inside a Docker container, and connect to it from Visual Studio Code (VS Code). We will also install some additional tools on your host machine (outside the container) to work with git repositories, support PDF export and Quarto publishing services. This guide walks you through the steps to set up your environment. In case of doubt, ask the instructors before proceeding!"
+  },
+  {
+    "objectID": "setup.html#hardware-os",
+    "href": "setup.html#hardware-os",
+    "title": "Student setup guide",
+    "section": "0.1. Hardware / OS",
+    "text": "0.1. Hardware / OS\n\nA laptop with at least:\n\n8 GB RAM (16 GB recommended); if you have less than 8 GB, let us know.\n10–20 GB free disk space. If you have less than 20 GB of free disk space, let us know.\nOperating system:\n\nMacOS (Apple Silicon is assumed; if you have an Intel Mac, let us know)\nWindows 11 (64-bit)\nIf you use Linux, let us know."
+  },
+  {
+    "objectID": "setup.html#create-a-course-folder",
+    "href": "setup.html#create-a-course-folder",
+    "title": "Student setup guide",
+    "section": "0.2. Create a course folder",
+    "text": "0.2. Create a course folder\nDecide on a folder where you will keep everything related to this course. It can be something for example like:\n\nOn macOS: /Users/&lt;yourname&gt;/Master/ML\nOn Windows: C:\\Users\\&lt;yourname&gt;\\Master\\ML\n\nIn these examples the Master folder refers to a folder where you keep all your MII-MIINT master’s degree-related files, and the ML folder is specifically for this course. The Master folder may be located deeper in your user folder. In this setup guide we will call this ML folder your course root. You can give the course root any name you want, but don’t change the names of its subfolders that we will be creating below (like ML27 in the diagram below).\n\n\n\n\n\ngraph TD\n    User[\"You user folder\"] --&gt; MoreFolders[\"... possibly several folder levels...\"]\n    MoreFolders --&gt; Master[\"Master's degree folder\"]\n    Master --&gt; ML[\"`**ML (Course Root)**`\"]\n    Master --&gt; OtherMasters[\"Other master's degree courses stuff\"]\n    ML --&gt; ML27[\"`**ML27**`\"]\n    ML --&gt; Other[\"Other Machine Learning course stuff\"]\n    \n    style ML fill:#d6b588,stroke:#333,stroke-width:2px\n    style ML27 fill:#d6b588,stroke:#333,stroke-width:2px"
+  },
+  {
+    "objectID": "setup.html#docker-desktop-setup-for-macos",
+    "href": "setup.html#docker-desktop-setup-for-macos",
+    "title": "Student setup guide",
+    "section": "1.1. Docker Desktop Setup for MacOS",
+    "text": "1.1. Docker Desktop Setup for MacOS\n\nOpen the downloaded .dmg file. Drag Docker.app into the Applications folder.\nStart Docker by hitting Command + Spacebar, typing Docker, and pressing Enter.\nYou may need to accept security dialogs and sign in (create a free Docker account if you don’t already have one).\nWait until the Docker whale icon in the menu bar stops animating and shows “Docker Desktop is running”.\nTo verify Docker works, open Terminal and run:\ndocker --version\nYou should see a reply like\nDocker version 27.5.1, build 9f9e405"
+  },
+  {
+    "objectID": "setup.html#docker-desktop-setup-for-windows",
+    "href": "setup.html#docker-desktop-setup-for-windows",
+    "title": "Student setup guide",
+    "section": "1.2. Docker Desktop Setup for Windows",
+    "text": "1.2. Docker Desktop Setup for Windows\nImportant: On Windows, Docker Desktop requires WSL2 and virtualization enabled.\n\n1.2.1. Enable WSL2 and Virtualization (one-time)\n\nPress Start, type powershell, right-click Windows PowerShell, choose Run as administrator.\nIn the terminal that opens run:\nwsl --install\nReboot when prompted. After the reboot verify WSL is installed by opening a Powershell terminal again and running:\nwsl -l -v\n\nYou should see at least one distro (e.g. Ubuntu).\nAlso make sure virtualization is enabled in your BIOS/UEFI (usually it already is; if not, look for “Intel VT-x” or “AMD-V”).\n\n\n1.2.2. Install Docker Desktop\n\nGo to:\nhttps://www.docker.com/products/docker-desktop/\nDownload Docker Desktop for Windows.\nRun the installer:\n\nDuring setup, leave “Use WSL 2 backend” checked.\n\nAfter installation, start Docker Desktop from the Start menu.\nWait for it to say “Docker Desktop is running”.\n\nVerify Docker works. In PowerShell:\ndocker --version\nYou should see a reply like\nDocker version 27.5.1, build 9f9e405"
+  },
+  {
+    "objectID": "setup.html#get-and-run-the-course-docker-image",
+    "href": "setup.html#get-and-run-the-course-docker-image",
+    "title": "Student setup guide",
+    "section": "1.3. Get and Run the Course Docker Image",
+    "text": "1.3. Get and Run the Course Docker Image\n\n\n\n\n\n\nChoose the right folder to run the container from\n\n\n\nYou should always run the container from the ML27 clone folder. This ensures that Docker can see all the subfolders we will need to access. The dockerfile and the run command are designed to mount the ML27 folder into a (virtual) folder inside the container called /wd (work directory).\nAdditionally, this keeps the container isolated from other folders on your computer, which is a good security practice.\n\n\n\n1.3.1. Get the course Docker image from Docker Hub\nIn Terminal for MacOS or PowerShell for Windows run the following command to download the pre-built Docker image for the course from Docker Hub:\ndocker pull DOCKER-IMAGE-2027-TBC\nand wait until the download ends. This is a several gigabytes download, so it may take a while depending on your internet connection speed."
+  },
+  {
+    "objectID": "setup.html#install-vs-code",
+    "href": "setup.html#install-vs-code",
+    "title": "Student setup guide",
+    "section": "2.1. Install VS Code",
+    "text": "2.1. Install VS Code\n\nGo to: https://code.visualstudio.com/\nDownload and install VS Code for your OS (macOS or Windows).\nStart VS Code.\n\nYou should see something like this:"
+  },
+  {
+    "objectID": "setup.html#install-required-extensions",
+    "href": "setup.html#install-required-extensions",
+    "title": "Student setup guide",
+    "section": "2.2. Install required extensions",
+    "text": "2.2. Install required extensions\nInstall the following extensions from the VS Code Marketplace. With VS Code open, you may simply open each link below to open the extension page, then click Install.\n\nPython\nJupyter\nContainer Tools\n\nMake sure the extensions are enabled (no “Enable” button visible)."
+  },
+  {
+    "objectID": "setup.html#install-git-on-macos",
+    "href": "setup.html#install-git-on-macos",
+    "title": "Student setup guide",
+    "section": "3.1 Install git on MacOS",
+    "text": "3.1 Install git on MacOS\n\n3.1.1. Install Homebrew (if not already installed)\nIf you are a Mac user, Homebrew is a popular package manager that makes it easy to install software like git and many other useful tools. The homepage is https://brew.sh.\n\nAs shown in the picture above you can install it by opening Terminal and running the following command:\n/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"\nWhen the Homebrew setup ends check it by running:\nbrew --version\n\n\n3.1.2. Install git using Homebrew\nNow you can install git by running:\nbrew install git\nThat’s it! You can verify the installation by running:\ngit --version"
+  },
+  {
+    "objectID": "setup.html#install-git-on-windows",
+    "href": "setup.html#install-git-on-windows",
+    "title": "Student setup guide",
+    "section": "3.2 Install git on Windows",
+    "text": "3.2 Install git on Windows\nTo install git on Windows go to https://git-scm.com/install/windows and download the installer (Git for Windows/x64 Setup).\n\nRun the installer and follow the instructions. You can leave all options at their default values.\nAfter installation, open PowerShell and verify the installation by running:\ngit --version"
+  },
+  {
+    "objectID": "setup.html#create-a-github-account",
+    "href": "setup.html#create-a-github-account",
+    "title": "Student setup guide",
+    "section": "3.3 Create a GitHub account",
+    "text": "3.3 Create a GitHub account\n\nIf you haven’t already, we require that you create a free GitHub account, linked to your university email. You can do this by going to https://github.com/signup and following the instructions. You do not need to provide payment information for the free account!\n\n\n\nSend your GitHub username to your instructor ASAP once you have created the account.\nOptional but strongly recommended: after creating your GitHub account, apply for a student developer pack at https://education.github.com/pack. It gives you access to many free tools and services for students, including among others Copilot, GitHub Codespaces, and more."
+  },
+  {
+    "objectID": "setup.html#install-github-desktop-optional",
+    "href": "setup.html#install-github-desktop-optional",
+    "title": "Student setup guide",
+    "section": "3.4. Install GitHub Desktop (optional)",
+    "text": "3.4. Install GitHub Desktop (optional)\nIf you prefer a graphical interface to manage git repositories, you can install GitHub Desktop. Go to https://desktop.github.com/download/ and download the version for your OS. Run the installer and follow the instructions.\n\n3.4.1 Configure GitHub Desktop\nAfter installing GitHub Desktop, open it and sign in with your GitHub account (use Settings). You can then clone repositories, create new ones, and manage your git projects using the graphical interface.\n\n\n\n\n\n\nChoose the right GitHub account for all git related operations\n\n\n\nLogin to your GitHub account and make sure that this is the GitHub account linked to your university email, as requested above. If you have multiple GitHub accounts, make sure you are using the correct one (in that case you will need to check this for every course session or assignment).\n\n\n\n\n3.4.2 For Windows users: Configure GitHub Desktop to use powershell as terminal.\nOpen GitHub Desktop and go to the File menu, then select Options. Navigate to integrations, locate the Shell section and click the dropdown menu. Select PowerShell from the list of available applications and hit Save."
+  },
+  {
+    "objectID": "setup.html#using-git-in-vs-code",
+    "href": "setup.html#using-git-in-vs-code",
+    "title": "Student setup guide",
+    "section": "3.5. Using git in VS Code",
+    "text": "3.5. Using git in VS Code\nVS Code has built-in support for git that is very convenient if you already have some experience with git. You can access it by clicking on the Source Control icon in the left sidebar (it looks like a branch with a dot). From there, you can clone repositories, commit changes, push to remote repositories, and more.\nThe first time you use git in VS Code, it may ask you to login to your GitHub account. Follow the instructions to authenticate."
+  },
+  {
+    "objectID": "setup.html#macos",
+    "href": "setup.html#macos",
+    "title": "Student setup guide",
+    "section": "4.1. MacOS",
+    "text": "4.1. MacOS\nWe will use LaTeX to export notebooks to PDF. You need to install it on your host machine (outside the Docker container).\nInstall LaTeX from https://www.tug.org/mactex/. We recommend installing BasicTeX (smaller download) unless you plan to use LaTeX heavily outside this course. See the figure of the MacTex website below for reference\n\nIf you are comfortable with the command line, you can also install it using Homebrew:\nbrew install --cask basictex"
+  },
+  {
+    "objectID": "setup.html#windows",
+    "href": "setup.html#windows",
+    "title": "Student setup guide",
+    "section": "4.2. Windows",
+    "text": "4.2. Windows\nInstall MiKTeX from https://miktex.org/download. See the figure of the MikTex website below for reference"
+  },
+  {
+    "objectID": "setup.html#about-quarto-and-setup",
+    "href": "setup.html#about-quarto-and-setup",
+    "title": "Student setup guide",
+    "section": "5.1. About Quarto and setup",
+    "text": "5.1. About Quarto and setup\nQuarto is a scientific and technical publishing system built on Pandoc. It is used to create documents, presentations, websites, and more, using plain text files with simple formatting syntax. This guide you are reading is in fact a quarto document (rendered as html). And it offers an (arguably superior) alternative to Jupyter notebooks for creating documents that combine code, text, and visualizations:\n\nBeing plain-text based, it works well with git version control systems (opposite to Jupyter notebooks, which are JSON files that do not work well with git, to say the least).\nQuarto documents can be very easily converted to multiple output formats (HTML, PDF, Word, etc.) from the same source file. Jupyter notebooks are more limited in this regard.\nQuarto documents can combine different programming languages (Python, R, Julia, C++, etc.) in the same document, while Jupyter notebooks are limited to a single kernel/language per notebook.\n\nDespite this praise of Quarto documents, we acknowledge that Jupyter notebooks are very popular in the data science and machine learning community, and they have become the current de facto standard for interactive coding. Therefore, we will focus on Jupyter notebooks in this course. However, if you are interested in learning about Quarto, let us know, and we can provide additional resources and guidance.\nYou can install Quarto from https://quarto.org/docs/get-started/."
+  },
+  {
+    "objectID": "setup.html#quarto-extension-for-vs-code",
+    "href": "setup.html#quarto-extension-for-vs-code",
+    "title": "Student setup guide",
+    "section": "5.2. Quarto extension for VS Code",
+    "text": "5.2. Quarto extension for VS Code\nWe will also use Quarto to improve the display of the notebooks for the course. In order to do that you should install the Quarto extension for VS Code, using the link below:\n\nQuarto\n\nThe setup for this extension is similar to those described in section 2.2 above."
+  },
+  {
+    "objectID": "setup.html#using-quarto-to-render-notebooks",
+    "href": "setup.html#using-quarto-to-render-notebooks",
+    "title": "Student setup guide",
+    "section": "5.3. Using Quarto to render notebooks",
+    "text": "5.3. Using Quarto to render notebooks\nOnce you have installed Quarto and the Quarto extension for VS Code, you can use it to render Jupyter notebooks to various formats (HTML, PDF, etc.). To do this, open a Jupyter notebook in VS Code (we will cover this below), then click on the Quarto Render button in the top-right corner of the notebook editor panel. Select the desired output format and follow the prompts to render the notebook.\nAlternatively, you can render notebooks from the command line using Quarto. Open a terminal in VS Code, (click on Terminal → New Terminal) navigate to the folder containing the notebook, and run:\nquarto render your_notebook.ipynb --to html\nChange html to pdf or other formats as desired. The rendered file will be saved in the same folder as the original notebook. If you run into any issues, please let your instructor know."
+  },
+  {
+    "objectID": "setup.html#clone-the-course-repository",
+    "href": "setup.html#clone-the-course-repository",
+    "title": "Student setup guide",
+    "section": "6.1 Clone the course repository",
+    "text": "6.1 Clone the course repository\nThis step depends on the tool you are using: GitHub Desktop, VS Code, or git command line. In either case you will need the course repository URL which is:\nhttps://github.com/MUIINT/ML27\nChoose the instructions that match your preferred git management tool below.\n\n6.1.1 Using GitHub Desktop\nOpen GitHub Desktop and go to File → Clone Repository…. See the figure for the window that opens:\n\nMake sure URL tab is selected. Paste the course repository URL above in the Repository URL field. Also make sure that the Local Path field points to your course root folder (the repository ML27 will be cloned as a subfolder of your course root folder, see the diagram in section 0.2 above). Finally click on Clone and wait until the cloning is completed. You can now open the folder in VS Code (and answer Yes about trusting the authors).\n\n\n6.1.2 Using VS Code\nOpen VS Code. Press Ctrl+Shift+P (Windows) or Cmd+Shift+P (macOS) to open the command palette. Type Git: Clone and select it.\n\nNext, paste the URL of the course repo and press Enter.\n\nWhen prompted, choose your course root folder (the one we called ML) as the local repository destination (the repository ML27 will be cloned as a subfolder of your course root folder, see the diagram in section 0.2 above). Wait until the cloning is completed. You can now open the folder in VS Code (and answer Yes about trusting the authors).\n\n\n6.1.3 Using git command line\nOpen a terminal (macOS) or PowerShell (Windows). Use cd to navigate to your course root folder (see section 0.2 above). Then run:\ngit clone   https://github.com/MUIINT/ML27\nThis will create a subfolder called ML27 inside your course root folder, containing the course files. Wait until the cloning is completed. You can now open the folder in VS Code (and answer Yes about trusting the authors)."
+  },
+  {
+    "objectID": "setup.html#the-.gitignore-file-and-excluded-folders",
+    "href": "setup.html#the-.gitignore-file-and-excluded-folders",
+    "title": "Student setup guide",
+    "section": "6.2. The .gitignore file and excluded folders",
+    "text": "6.2. The .gitignore file and excluded folders\nYour clone of the course repository includes a .gitignore file that excludes certain folders and files from being tracked by git. This is important to avoid committing large files (such as large datasets) or any files that are not relevant to the course.\nIn particular, the .gitignore file excludes:\n\nA subfolder called data that we will use to store datasets.\nA subfolder called exclude that you can use to store any files you do not want git to track. For example, you can use a text file in that folder to store sensitive information such as API keys, passwords, etc. that you do not want to commit to your repository.\n\nThe files in these folders are still available to your notebooks when you run the Docker container, but they will not be committed to your git repository. This helps keep your repository clean and avoids unnecessary large files.\nOf course any file in your course root folder but outside your cloned repository folder ML27 will also be ignored by git.\nGo ahead and create these folders now inside your cloned repository folder (ML27). Open a terminal (macOS) or PowerShell (Windows), navigate to your cloned repository folder, and run these commands in order:\nmkdir data exclude\n\ncd exclude\nNext for MacOS run:\ntouch emptyfile.txt\nwhile for Windows run:\nNew-Item emptyfile.txt\nFinally (in either OS) run\ncd ..\ngit status\nand verify that those folders and the emptyfile.txt do not appear in the list of untracked files. If you have followed these instructions up to this point, git should answer\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean"
+  },
+  {
+    "objectID": "setup.html#run-the-container",
+    "href": "setup.html#run-the-container",
+    "title": "Student setup guide",
+    "section": "7.1 Run the container",
+    "text": "7.1 Run the container\n\n\n\n\n\n\nAlways run the container from the ML27 repository folder\n\n\n\nMake sure you run the following command  from the ML27 repository folder\n\n\n\n7.1.1. In Terminal for MacOS\nRun the following command to start the container and the Jupyter kernel inside it.\ndocker run -it --rm -p 127.0.0.1:8888:8888 -v \"$PWD\":/wd DOCKER-IMAGE-2027-TBC\n\n\n7.1.2. In PowerShell for Windows\nRun the following command to start the container and the Jupyter kernel inside it.\ndocker run -it --rm -p 127.0.0.1:8888:8888 -v \"$($PWD.Path):/wd\" DOCKER-IMAGE-2027-TBC\n\n\n7.1.3. Check that Jupyter is running\nIn both MacOS and Windows, after running the command above, you should see Jupyter starting and eventually a line containing:\nhttp://127.0.0.1:8888/lab\nThe container and Jupyter are now running, and you should leave this terminal as it is while you work.\nIn our course image, Jupyter is configured without a token (password), so the URL we need is simply\nhttp://localhost:8888\n\n\n\n\n\n\nKeep terminal open\n\n\n\nKeep this terminal open while you work. If you close it, the container (and Jupyter) will stop and you may lose unsaved work."
+  },
+  {
+    "objectID": "setup.html#open-the-course-folder-in-vs-code",
+    "href": "setup.html#open-the-course-folder-in-vs-code",
+    "title": "Student setup guide",
+    "section": "7.2. Open the course folder in VS Code",
+    "text": "7.2. Open the course folder in VS Code\nDo the following:\n\nStart VS Code.\nGo to File → Open Folder…\nSelect the ML27 subfolder of your course root folder.\nVS Code might ask if you trust the folder → click Yes, I trust the authors."
+  },
+  {
+    "objectID": "setup.html#open-a-notebook",
+    "href": "setup.html#open-a-notebook",
+    "title": "Student setup guide",
+    "section": "7.3. Open a notebook",
+    "text": "7.3. Open a notebook\nIn the VS Code Explorer panel (the first icon on the left side bar) navigate to 01_Setup and you will see the 1_1_Introduction.ipynb notebook file there. Do not open it!\n\n\n\n\n\n\nNever edit the files in ML27 repository folder!\n\n\n\nBefore doing anything else, make sure you make a copy of the notebook to avoid modifying the original file. You can do this by right-clicking on the file in the Explorer panel and selecting Copy, then right-clicking again on the exclude folder you created before and selecting Paste.\nAfter working in your copy, you can always delete it or (if you want to keep it) move it outside the ML27 folder to avoid git tracking it. This way you avoid merge conflicts when pulling updates from the course repository. Only the instructors will modify the original files in the ML27 folder. In case of conflicts, backup your changes somewhere outside the ML27 folder and contact your instructor for help.\n\n\nNow you can open the copied file 1_1_Introduction.ipynb from the exclude folder. The file may look different in your computer, because of the extensions, color scheme, etc., but it should be similar to this:"
+  },
+  {
+    "objectID": "setup.html#select-the-jupyter-server",
+    "href": "setup.html#select-the-jupyter-server",
+    "title": "Student setup guide",
+    "section": "7.4. Select the Jupyter server",
+    "text": "7.4. Select the Jupyter server\nAt the top-right corner of the notebook editor panel, you should see a Select Kernel button:\n\nClick on it, and then click on Existing Jupyter server:\n\nIn the text field that appears copy/paste this URL\nhttp://localhost:8888\nand press Enter:\n\nClick on Yes to connect to the server. It is safe to ignore the warning about untrusted server, as we are the ones running it locally. In the next dialog, accept localhost as the name of the server by clicking Enter.\nFinally click on the Python 3 (ipykernel) option to select the kernel.\n\nNow you are ready to start executing Python cells in the notebook. Search for the section with title Python Setup Checks in the notebook and run the cells there to verify that everything is working correctly. Let your instructor know if you encounter any issues. In the first course session we will go over these steps together."
+  },
+  {
+    "objectID": "setup.html#stopping-the-jupyter-server-and-docker-container",
+    "href": "setup.html#stopping-the-jupyter-server-and-docker-container",
+    "title": "Student setup guide",
+    "section": "7.5 Stopping the Jupyter server and Docker container",
+    "text": "7.5 Stopping the Jupyter server and Docker container\nWhen you are done working for the day, and after making sure you have saved your work, go to the terminal where the Docker container is running and press Ctrl + C to stop the Jupyter server and the container. When asked to shut down the server, type y and press Enter. You should see something like this:\n^C[I 2026-01-02 18:56:56.756 ServerApp] interrupted\n[I 2026-01-02 18:56:56.757 ServerApp] Serving notebooks from local directory: /wd\n    1 active kernel\n    Jupyter Server 2.17.0 is running at:\n    http://5c3619ce62c9:8888/lab\n        http://127.0.0.1:8888/lab\nShut down this Jupyter server (y/[n])? y\n[C 2026-01-02 18:56:59.126 ServerApp] Shutdown confirmed\n[I 2026-01-02 18:56:59.128 ServerApp] Shutting down 5 extensions\n[I 2026-01-02 18:56:59.128 ServerApp] Shutting down 1 kernel\n[I 2026-01-02 18:56:59.129 ServerApp] Kernel shutdown: 8c717ef9-be70-44b2-b699-79bdad607a07\n\n\n\n\n\n\nAlways save your work before stopping the container\n\n\n\nRemember:\n\nSave your work\nStop the Jupyter server and Docker container as described above.\n\nThis is something you will need to do at the end of each course session."
+  },
+  {
+    "objectID": "setup.html#update-course-files",
+    "href": "setup.html#update-course-files",
+    "title": "Student setup guide",
+    "section": "8.1 Update course files",
+    "text": "8.1 Update course files\n\n\n\n\n\n\nAlways update your clone of ML27 before starting the session\n\n\n\nMake a git pull from the origin repository to get the latest course files. Instructions follow.\n\n\nIn your case the origin repository is the original course repository at\nhttps://github.com/MUIINT/ML27.git\nWhen we update the course files (e.g. new notebooks, fixes, etc.) we will push them to that repository, and you will need to pull them into your clone before starting the session. The way to do that depends on how you plan to manage git.\n\n\n\n\n\n\nWarning\n\n\n\n\nIf you have made changes in files that have also been modified in the original course repository, you may see conflicts. In that case, contact your instructor for help. Also see below some tips to deal with conflicts.\nFirst rule: always make your own copy of the course notebooks! And for your own experiments remember to use the exclude folder or any other folder outside the ML27 folder to avoid modifying original files.\nSecond rule: the exclude folder also provides an easy way to backup files and avoid having them overwritten when you pull updates from the course repository. Just move any file you want to keep into the exclude folder before pulling updates, and move it back afterwards (possibly renaming) if needed.\nThird rule: when you create your own copies of the files (recommended), and then you run git status or use GitHub Desktop or VS Code git integration, you will see that those copies are untracked files. You should ignore them: do not add/commit/push them to your repository. Only the instructors will modify the original files in the ML27 folder.\n\n\n\n\n8.1.1. Using GitHub Desktop\nIf you are using GitHub Desktop\nIn GitHub Desktop, make sure that your clone is selected as Current Repository.\n\nThen click on Repository → Open in Terminal (in Windows it should be Powershell; see 3.4.2) and wait for the terminal window to open.\n\nWhen it does, type\ngit pull origin main\nand press Enter. Wait for the operation to complete.\n\n\n8.1.2. Using VS Code\nClick on Terminal → New Terminal to open a terminal window in VS Code.\n\nWhen the terminal opens in the bottom panel, make sure that you are located in the ML27 folder (it should appear in the prompt). Then type\ngit pull origin main\nand press Enter. Wait for the operation to complete."
+  },
+  {
+    "objectID": "setup.html#use-the-jupyter-server-running-with-docker",
+    "href": "setup.html#use-the-jupyter-server-running-with-docker",
+    "title": "Student setup guide",
+    "section": "8.2 Use the Jupyter server running with Docker",
+    "text": "8.2 Use the Jupyter server running with Docker\n\nStart Docker Desktop (Windows/macOS) → wait until it’s running.\nOpen a terminal (macOS) or PowerShell (Windows).\nGo to the ML27 clone of the course repository inside your course root folder, e.g.:\n\nmacOS:\ncd ~/ML/ML27\nWindows (PowerShell):\ncd C:\\Users\\&lt;yourname&gt;\\ML\\ML27\n\nStart the container:\n\nmacOS:\ndocker run -it --rm -p 127.0.0.1:8888:8888 -v \"$PWD\":/wd DOCKER-IMAGE-2027-TBC\nWindows (PowerShell):\ndocker run -it --rm -p 127.0.0.1:8888:8888 -v \"$($PWD.Path):/wd\" DOCKER-IMAGE-2027-TBC\nIf the container needs to change your instructors will let you know and provide updated instructions.\n\nOpen VS Code and connect to the Jupyter server as described in section 7 above.\nOpen the ML27 folder in VS Code if not already opened.\nIf needed, make a copy of the notebook you will work on. Do not edit the original file in the ML27 folder!\nStart working in your copy of the notebook files.\nAt the end of the session, remember to:\n\nsave your work and\nstop the Jupyter server and Docker container as described in section 7.5 above."
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "The bibliography for this course is a BibTeX file that you can download here."
+  },
+  {
+    "objectID": "resources.html#books",
+    "href": "resources.html#books",
+    "title": "Resources",
+    "section": "Books",
+    "text": "Books\n\nGeneral Machine Learning\n\n(Géron, 2022) Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow (3rd Edition). A very practical book with code examples in Python, with an approach close to the spirit of this course. The only caveat is that it uses TensorFlow/Keras for Deep Learning. And we strongly recommend PyTorch, so you need to learn PyTorch elsewhere (see below).\n(Raschka, Liu, & Mirjalili, 2022) Machine Learning with PyTorch and Scikit-Learn: Develop machine learning and deep learning models with Python. Sebastian Raschka has been writing very good books on Machine Learning for years. This is the latest iteration of his very popular “Machine Learning with Scikit-Learn” book series, and it uses PyTorch for Deep Learning, so it is a great complement to Geron’s book.\n(Serrano, 2021) Grokking Machine Learning. Luis Serrano is one of the best Machine Learning educators out there, and his YouTube channel is a proof of that. We really like his conceptual approach to the subject, and this book follows closely that style.\n(Hastie, Tibshirani, & Friedman, 2009) The Elements of Statistical Learning. Data Mining, Inference and Prediction. 2nd Ed. This is THE BOOK in capital letters for Machine Learning. A classic reference in the field, more theoretical and mathematically oriented than the previous ones, this is the text where many people learnt Machine Learning from when the field was much younger than today. The value of the book has not diminished with time. And to make things even better, it is kindly made available for free by the authors at https://hastie.su.domains/ElemStatLearn.\n(James, Witten, Hastie, Tibshirani, & Taylor, 2023) Statistical learning. An Introduction to Statistical Learning: with Applications in Python. A practical closer-to-the-ground version of the previous book, focusing on the implementation of the methods rather than on the theory behind them. The first edition used R for the code examples but now we have a Python edition. Also made available for free by the authors at https://www.statlearning.com\n(VanderPlas, 2016) Python Data Science Handbook. This is also freely available online at https://jakevdp.github.io/PythonDataScienceHandbook. We are recommending it not so much as a Machine Learning book, but as a reference for the Python data science stack (NumPy, Pandas, Matplotlib, Scikit-Learn, etc.).\n(Murphy, 2022) Probabilistic Machine Learning (2022). Two volume set by K. Murphy. Visit https://probml.github.io/pml-book/. An encyclopedic, two volumes book that you can also download for free here! A great reference for the more mathematically inclined, and also a good way to help you move from classical Machine Learning to Probabilistic Machine Learning and Bayesian methods. Note: Use books 1 and 2, book 0 is an older version.\n(Kuhn & Johnson, 2013) Applied Predictive Modeling. Another classic reference in the field.\n\n\n\nForecasting\n\n(Hyndman et al., 2025) Forecasting: Principles and Practice, the Pythonic Way. Hyndman’s books on forecasting are the main modern reference for the subject. Originally written in R, this is the new 2025 edition using Python (in particular, the Nixtlaverse set of libraries). This text is probably set to define the pythonic approach to forecasting in the next years. And it is freely available at https://otexts.com/fpppy/.\n(Peixeiro, 2022) Time Series Forecasting in Python. This book by Marco Peixeiro is a practical hands-on introduction to time series forecasting using Python. It used to be the basic reference for those moving from R to Python for time series forecasting, but now with Hyndman’s new book it is probably in need of a second edition. Still, it is a good book to learn about forecasting in Python outside the Nixtlaverse. And I would like to add that Peixeiro’s blog Data Science with Marco is a great resource to learn about recent developments in time series forecasting with Python.\n\n\n\nA first glimpse of Deep Learning\n\n(Glassner, 2021) Deep Learning: A Visual Approach. This is one of my favorite books to get a first understanding of many Machine Learning and Deep Learning concepts. You will not find an equation or a line of code in the entire book, but its conceptual approach and visual explanations are outstanding.\nDive into deep learning\n\n\n\nEnsemble Methods & Boosting\n\nEnsemble Methods for Machine Learning by G.Kunapuli.\n\n\n\nHyperparameter Optimization\n\nHyperparameter Tuning with Python by Louis Owen"
+  },
+  {
+    "objectID": "resources.html#online-resources-web-pages-blogs-videos-data-repositories",
+    "href": "resources.html#online-resources-web-pages-blogs-videos-data-repositories",
+    "title": "Resources",
+    "section": "Online Resources (Web Pages, Blogs, Videos, Data Repositories)",
+    "text": "Online Resources (Web Pages, Blogs, Videos, Data Repositories)\n\nUniversity of California at Irvine\nKaggle\nSerrano Academy\n3 blue 1 brown - Neural Networks"
+  },
+  {
+    "objectID": "resources.html#references",
+    "href": "resources.html#references",
+    "title": "Resources",
+    "section": "References",
+    "text": "References\n\n\nGéron, A. (2022). Hands-on machine learning with scikit-learn, keras, and TensorFlow (3rd ed.). Sebastopol, CA: O’Reilly Media. Retrieved from https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/\n\n\nGlassner, A. (2021). Deep learning: A visual approach. No Starch Press. Retrieved from https://nostarch.com/deep-learning-visual-approach\n\n\nHastie, T., Tibshirani, R., & Friedman, J. H. (2009). The elements of statistical learning: Data mining, inference, and prediction (2nd ed., p. xxii+745). New York, NY, USA: Springer Science+Business Media. https://doi.org/10.1007/978-0-387-84858-7\n\n\nHyndman, R. J., Athanasopoulos, G., Garza, A., Challu, C., Mergenthaler Canseco, M., & Olivares, K. G. (2025). Forecasting: Principles and practice, the pythonic way. Retrieved from https://otexts.com/fpppy/\n\n\nJames, G., Witten, D., Hastie, T., Tibshirani, R., & Taylor, J. (2023). An introduction to statistical learning with applications in python. Springer International Publishing. https://doi.org/10.1007/978-3-031-38747-0\n\n\nKuhn, M., & Johnson, K. (2013). Applied predictive modeling. New York, NY: Springer. Retrieved from https://link.springer.com/book/10.1007/978-1-4614-6849-3\n\n\nMurphy, K. P. (2022). Probabilistic machine learning: An introduction. MIT Press. Retrieved from https://probml.github.io/pml-book/\n\n\nPeixeiro, M. (2022). Time series forecasting in python. Manning. Retrieved from https://www.manning.com/books/time-series-forecasting-in-python-book\n\n\nRaschka, S., Liu, Y. (Hayden), & Mirjalili, V. (2022). Machine learning with PyTorch and scikit-learn: Develop machine learning and deep learning models with python. Packt Publishing. Retrieved from https://www.packtpub.com/product/machine-learning-with-pytorch-and-scikit-learn/9781801819312\n\n\nSerrano, L. G. (2021). Grokking machine learning (p. 512). Shelter Island, NY, USA: Manning Publications. Retrieved from https://www.manning.com/books/grokking-machine-learning\n\n\nVanderPlas, J. (2016). Python data science handbook: Essential tools for working with data. O’Reilly. Retrieved from https://jakevdp.github.io/PythonDataScienceHandbook/"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Machine Learning 2027",
+    "section": "",
+    "text": "Official Master’s Degree in Industrial Engineering + Master’s Degree in Smart Industry, ICAI, Universidad Pontificia Comillas"
+  },
+  {
+    "objectID": "index.html#start-here",
+    "href": "index.html#start-here",
+    "title": "Machine Learning 2027",
+    "section": "Start here",
+    "text": "Start here\n\nRead the setup guide before the first session.\nClone the course repository.\nBookmark this page: https://muiint.github.io/ML27web/"
+  },
+  {
+    "objectID": "index.html#news",
+    "href": "index.html#news",
+    "title": "Machine Learning 2027",
+    "section": "News",
+    "text": "News\nFirst announcement to be written"
+  },
+  {
+    "objectID": "index.html#key-dates",
+    "href": "index.html#key-dates",
+    "title": "Machine Learning 2027",
+    "section": "Key dates",
+    "text": "Key dates\n\n\n\n\n\n\n\n\n\n\nDate\nTime\nRoom\n\n\n\n\nFirst session\nTo be confirmed\nTo be confirmed\nTo be confirmed\n\n\nRegular sessions\nTo be confirmed\nTo be confirmed\nTo be confirmed\n\n\nMidterm exam\nTo be confirmed\nTo be confirmed\nTo be confirmed\n\n\nLast session\nTo be confirmed\nTo be confirmed\nTo be confirmed\n\n\nFinal exam\nTo be confirmed\nTo be confirmed\nTo be confirmed"
+  },
+  {
+    "objectID": "index.html#run-the-course-container",
+    "href": "index.html#run-the-course-container",
+    "title": "Machine Learning 2027",
+    "section": "Run the course container",
+    "text": "Run the course container\nRun the command from your clone of the course repository.\n\nmacOSWindows (PowerShell)\n\n\ndocker run -it --rm -p 127.0.0.1:8888:8888 -v \"$PWD\":/wd DOCKER-IMAGE-2027-TBC\nTo mount the exclude folder as well (Docker does not follow symbolic links on macOS or Linux):\ndocker run -it --rm -p 127.0.0.1:8888:8888 -v \"$PWD\":/wd -v \"$PWD\"/exclude:/wd/exclude DOCKER-IMAGE-2027-TBC\n\n\ndocker run -it --rm -p 127.0.0.1:8888:8888 -v \"$($PWD.Path):/wd\" DOCKER-IMAGE-2027-TBC"
+  },
+  {
+    "objectID": "sessions.html",
+    "href": "sessions.html",
+    "title": "Sessions",
+    "section": "",
+    "text": "Notes for each session are published here as the course advances. The notebooks are in the course repository."
+  },
+  {
+    "objectID": "sessions.html#introduction",
+    "href": "sessions.html#introduction",
+    "title": "Sessions",
+    "section": "Introduction",
+    "text": "Introduction\n\n\n\nTopic\nDate\nNotes\n\n\n\n\n1.1 Introduction\nTo be confirmed\nNot published yet"
+  },
+  {
+    "objectID": "sessions.html#classification",
+    "href": "sessions.html#classification",
+    "title": "Sessions",
+    "section": "Classification",
+    "text": "Classification\n\n\n\n\n\n\n\n\nTopic\nDate\nNotes\n\n\n\n\n2.1 Exploratory data analysis and preprocessing\nTo be confirmed\nNot published yet\n\n\n2.2 Logistic regression\nTo be confirmed\nNot published yet\n\n\n2.3 KNN and validation\nTo be confirmed\nNot published yet\n\n\n2.4 Decision trees\nTo be confirmed\nNot published yet\n\n\n2.5 Ensemble methods and boosting\nTo be confirmed\nNot published yet\n\n\n2.6 Support vector machines\nTo be confirmed\nNot published yet"
+  },
+  {
+    "objectID": "sessions.html#regression",
+    "href": "sessions.html#regression",
+    "title": "Sessions",
+    "section": "Regression",
+    "text": "Regression\n\n\n\n\n\n\n\n\nTopic\nDate\nNotes\n\n\n\n\n3.1 Linear regression\nTo be confirmed\nNot published yet\n\n\n3.2 Feature selection and regularization\nTo be confirmed\nNot published yet\n\n\n3.3 Beyond linear models\nTo be confirmed\nNot published yet\n\n\n3.4 Introduction to neural networks\nTo be confirmed\nNot published yet"
+  },
+  {
+    "objectID": "sessions.html#forecasting",
+    "href": "sessions.html#forecasting",
+    "title": "Sessions",
+    "section": "Forecasting",
+    "text": "Forecasting\n\n\n\n\n\n\n\n\nTopic\nDate\nNotes\n\n\n\n\n4.1 Introduction to forecasting\nTo be confirmed\nNot published yet\n\n\n4.2 Stationarity\nTo be confirmed\nNot published yet\n\n\n4.3 Baseline models\nTo be confirmed\nNot published yet\n\n\n4.4 ARIMA\nTo be confirmed\nNot published yet\n\n\n4.5 SARIMAX, AutoARIMA and machine learning models\nTo be confirmed\nNot published yet"
+  },
+  {
+    "objectID": "sessions.html#unsupervised-learning",
+    "href": "sessions.html#unsupervised-learning",
+    "title": "Sessions",
+    "section": "Unsupervised learning",
+    "text": "Unsupervised learning\n\n\n\nTopic\nDate\nNotes\n\n\n\n\n5.1 PCA\nTo be confirmed\nNot published yet\n\n\n5.2 Clustering\nTo be confirmed\nNot published yet\n\n\n5.3 Density estimation\nTo be confirmed\nNot published yet"
+  }
+]

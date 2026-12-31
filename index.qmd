@@ -1,0 +1,58 @@
+---
+title: "Machine Learning 2027"
+toc: true
+---
+
+[Official Master's Degree in Industrial Engineering + Master's Degree in Smart Industry](https://www.comillas.edu/en/postgraduate/master-universitario-en-ingenieria-industrial-master-en-industria-inteligente/), [ICAI, Universidad Pontificia Comillas](https://www.comillas.edu/icai/)
+
+::: {.hero}
+![](fig/QR.png){fig-alt="QR code with the address of this website"}
+
+![](fig/Puffin.jpg){fig-alt="A puffin"}
+:::
+
+## Start here
+
+1. Read the [setup guide](setup.qmd) before the first session.
+2. Clone the [course repository]({{< var repo-url >}}).
+3. Bookmark this page: <https://muiint.github.io/ML27web/>
+
+## News
+
+[First announcement to be written]{.tbc}
+
+## Key dates
+
+| | Date | Time | Room |
+|---|---|---|---|
+| First session | [To be confirmed]{.tbc} | [To be confirmed]{.tbc} | [To be confirmed]{.tbc} |
+| Regular sessions | [To be confirmed]{.tbc} | [To be confirmed]{.tbc} | [To be confirmed]{.tbc} |
+| Midterm exam | [To be confirmed]{.tbc} | [To be confirmed]{.tbc} | [To be confirmed]{.tbc} |
+| Last session | [To be confirmed]{.tbc} | [To be confirmed]{.tbc} | [To be confirmed]{.tbc} |
+| Final exam | [To be confirmed]{.tbc} | [To be confirmed]{.tbc} | [To be confirmed]{.tbc} |
+
+## Run the course container
+
+Run the command from your clone of the course repository.
+
+::: {.panel-tabset}
+
+### macOS
+
+```bash
+docker run -it --rm -p 127.0.0.1:8888:8888 -v "$PWD":/wd {{< var docker-image >}}
+```
+
+To mount the `exclude` folder as well (Docker does not follow symbolic links on macOS or Linux):
+
+```bash
+docker run -it --rm -p 127.0.0.1:8888:8888 -v "$PWD":/wd -v "$PWD"/exclude:/wd/exclude {{< var docker-image >}}
+```
+
+### Windows (PowerShell)
+
+```bash
+docker run -it --rm -p 127.0.0.1:8888:8888 -v "$($PWD.Path):/wd" {{< var docker-image >}}
+```
+
+:::
