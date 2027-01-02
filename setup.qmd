@@ -32,7 +32,7 @@ The copy code icon <img src="./fig/copyCodeIcon.png" width="3%"/> that appears w
   - 10–20 GB free disk space. If you have less than 20 GB of free disk space, let us know.
   - Operating system:
     - *MacOS* (Apple Silicon is assumed; if you have an Intel Mac, let us know)
-    - *Windows 11* (64-bit)
+    - *Windows 11* (64-bit), version 23H2 or later. To see your version, press the Windows key + R, type `winver` and press Enter. If yours is older, run Windows Update first.
     - If you use Linux, let us know.
 
 ## 0.2. Create a course folder
@@ -99,13 +99,27 @@ don't already have one).
     wsl --install
     ```
 
-+ Reboot when prompted. After the reboot verify WSL is installed by opening a Powershell terminal again and running:
+  If this only shows a help text, WSL is already installed on your computer. That is fine, continue with the next steps.
+
++ Reboot if prompted. Then verify WSL is installed by opening a Powershell terminal again and running:
 
     ```bash
     wsl -l -v
     ```
 
-You should see at least one distro (e.g. Ubuntu).
+You should see at least one distro (e.g. Ubuntu), with a 2 in the `VERSION` column. If there is none, run `wsl --install -d Ubuntu`.
+
++ Check that your WSL is recent enough. Docker Desktop needs WSL version 2.1.5 or later:
+
+    ```bash
+    wsl --version
+    ```
+
+  If your version is older, or the command does not show any version, update WSL and check again:
+
+    ```bash
+    wsl --update
+    ```
 
 Also make sure **virtualization is enabled** in your BIOS/UEFI (usually it already is; if not, look for “Intel VT-x” or “AMD-V”).
 
@@ -115,7 +129,7 @@ Also make sure **virtualization is enabled** in your BIOS/UEFI (usually it alrea
    https://www.docker.com/products/docker-desktop/
 2. Download **Docker Desktop for Windows**.
 3. Run the installer:
-   - During setup, **leave “Use WSL 2 backend” checked**.
+   - During setup, **leave “Use WSL 2 instead of Hyper-V” checked**.
 4. After installation, start **Docker Desktop** from the Start menu.
 5. Wait for it to say **“Docker Desktop is running”**.
 
