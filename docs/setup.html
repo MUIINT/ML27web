@@ -835,7 +835,8 @@ Warning
 <li><p>Windows (PowerShell):</p>
 <div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> C:<span class="dt">\U</span>sers<span class="dt">\&lt;</span>yourname<span class="op">&gt;</span><span class="dt">\M</span>L\ML27</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
 </ul></li>
-<li><p>Start the container (the command is the same in macOS and Windows): <code>bash      docker run -it --rm -p 127.0.0.1:8888:8888 -v "${PWD}:/wd" mlmiin/ml27:2027V01</code></p>
+<li><p>Start the container (the command is the same in macOS and Windows):</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-it</span> <span class="at">--rm</span> <span class="at">-p</span> 127.0.0.1:8888:8888 <span class="at">-v</span> <span class="st">"</span><span class="va">${PWD}</span><span class="st">:/wd"</span> mlmiin/ml27:2027V01</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>If the container needs to change your instructors will let you know and provide updated instructions.</p></li>
 <li><p>Open VS Code and connect to the Jupyter server as described in section 7 above.</p></li>
 <li><p>Open the ML27 folder in VS Code if not already opened.</p></li>
